@@ -61,5 +61,35 @@ namespace protien_bar_api.Services
                 Rating = bar.Rating
             }; 
         }
+
+        public async Task<ResponseBarDto?> UpdateAsync(int id, UpdateBarDto dto)
+        {
+            Bar? bar = await _repo.GetByIdAsync(id); 
+            if(bar is null)
+            {
+                return null; 
+            }
+             bar.Name = dto.Name; 
+            bar.Brand = dto.Brand; 
+            bar.Calories = dto.Calories; 
+            bar.Protein = dto.Protein; 
+            bar.HasTried = dto.HasTried; 
+            bar.Review = dto.Review; 
+            bar.Rating = dto.Rating; 
+
+            await _repo.UpdateAsync(bar); 
+            return ToDto(bar); 
+        }
+
+        public async Task<bool> DeleteAsync(int id)
+        {
+            Bar? bar = await _repo.GetByIdAsync(id); 
+            if(bar is null)
+            {
+                return false;
+            }
+            await _repo.DeleteAsync(bar); 
+            return true; 
+        }
     }
 }

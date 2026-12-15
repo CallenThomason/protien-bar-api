@@ -11,6 +11,8 @@ namespace protien_bar_api.Repositories
         Task<List<Bar>> GetAllAsync(); 
         Task<Bar?> GetByIdAsync(int id);
         Task<Bar> CreateAsync(Bar bar); 
+        Task UpdateAsync(Bar bar); 
+        Task DeleteAsync(Bar bar); 
 
     }
 }

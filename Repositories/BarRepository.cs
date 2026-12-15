@@ -22,6 +22,12 @@ namespace protien_bar_api.Repositories
            return bar; 
         }
 
+        public async Task DeleteAsync(Bar bar)
+        {
+            _db.Bars.Remove(bar); 
+            await _db.SaveChangesAsync(); 
+        }
+
         public async Task<List<Bar>> GetAllAsync()
         {
            return await _db.Bars.ToListAsync(); 
@@ -30,6 +36,12 @@ namespace protien_bar_api.Repositories
         public async Task<Bar?> GetByIdAsync(int id)
         {
            return await _db.Bars.FindAsync(id); 
+        }
+
+        public async Task UpdateAsync(Bar bar)
+        {
+            _db.Bars.Update(bar); 
+            await _db.SaveChangesAsync(); 
         }
     }
 }

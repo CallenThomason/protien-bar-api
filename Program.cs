@@ -11,7 +11,7 @@ builder.Services.AddControllers();
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi();
 
-builder.Services.AddDbContext<AppDbContext>(options => options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection"))); 
+builder.Services.AddDbContext<AppDbContext>(options => options.UseSqlServer(builder.Configuration.GetConnectionString("DatabaseConnection"))); 
 
 builder.Services.AddScoped<IBarsRepository, BarRepository>(); 
 builder.Services.AddScoped<IBarServices, BarServices>(); 
@@ -20,7 +20,7 @@ builder.Services.AddCors(options =>
 {
     options.AddPolicy("Frontend", policy =>
     {
-        policy.WithOrigins("http://localhost:3000", "https://fetch-get-post.vercel.app")
+        policy.WithOrigins("http://localhost:3000", "http://localhost:5168")
         .AllowAnyHeader()
         .AllowAnyMethod(); 
     }); 
