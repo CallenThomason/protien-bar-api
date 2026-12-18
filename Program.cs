@@ -20,7 +20,7 @@ builder.Services.AddCors(options =>
 {
     options.AddPolicy("Frontend", policy =>
     {
-        policy.WithOrigins("http://localhost:3000", "http://localhost:5168")
+        policy.WithOrigins("http://localhost:3000", "http://localhost:5168", "https://protein-bar-frontend.vercel.app")
         .AllowAnyHeader()
         .AllowAnyMethod(); 
     }); 
